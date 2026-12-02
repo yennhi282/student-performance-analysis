@@ -375,7 +375,8 @@ st.html("""
 /* Move sidebar content upward */
 
 [data-testid="stSidebarUserContent"] {
-    padding-top: 0.5rem !important;
+    padding-top: 0 !important;
+    margin-top: -24px !important;
 }
 
 [data-testid="stSidebar"]
