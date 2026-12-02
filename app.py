@@ -170,3 +170,197 @@ elif page=='Predictive Analytics':
             "Educational demonstration only. "
             "Predictions may fall outside the grade scale."
         )
+
+# ==================================================
+# YENOS — QUIET LUXURY REFINEMENT
+# ==================================================
+
+st.html("""
+<style>
+
+/* SIDEBAR LOGO */
+
+[data-testid="stSidebar"] .yenos-brand img {
+    width: 100px !important;
+    max-width: 100px !important;
+}
+
+[data-testid="stSidebar"] .yenos-logo {
+    font-size: 30px !important;
+    font-weight: 400 !important;
+    letter-spacing: 7px !important;
+    line-height: 1.3 !important;
+}
+
+[data-testid="stSidebar"] .yenos-tag {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+.yenos-brand {
+    padding: 4px 0 8px !important;
+    margin-bottom: 0 !important;
+}
+
+
+/* SIDEBAR SPACING */
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.5rem !important;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stVerticalBlock"] {
+    gap: 0.5rem !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 12px 0 !important;
+}
+
+
+/* COMPACT THEME SWITCH */
+
+[data-testid="stSidebar"]
+.st-key-yenos_theme
+[data-testid="stWidgetLabel"] {
+    display: none !important;
+}
+
+[data-testid="stSidebar"]
+.st-key-yenos_theme label {
+    padding: 4px 8px !important;
+    min-height: 30px !important;
+    border-radius: 999px !important;
+}
+
+[data-testid="stSidebar"]
+.st-key-yenos_theme label p {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+.yenos-mood {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    padding: 0 0 5px !important;
+    margin: 0 !important;
+}
+
+
+/* MAIN BANNER */
+
+.yenos-hero {
+    padding: 18px 14px !important;
+    margin-bottom: 4px !important;
+    border-radius: 16px !important;
+}
+
+.yenos-hero img {
+    width: 115px !important;
+    max-width: 115px !important;
+}
+
+.yenos-hero .yenos-logo {
+    font-size: 34px !important;
+    font-weight: 400 !important;
+    letter-spacing: 9px !important;
+    line-height: 1.3 !important;
+}
+
+.yenos-hero .yenos-tag {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+.yenos-kicker {
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+}
+
+
+/* ACADEMIC TYPOGRAPHY */
+
+h1 {
+    font-size: 36px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+}
+
+h2 {
+    font-size: 27px !important;
+    font-weight: 500 !important;
+}
+
+h3 {
+    font-size: 24px !important;
+    font-weight: 500 !important;
+}
+
+
+/* METRIC CARDS */
+
+[data-testid="stMetric"] {
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 28px !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stMetricLabel"] p {
+    font-size: 12px !important;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 28px !important;
+    }
+
+    .yenos-hero .yenos-logo {
+        font-size: 28px !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 24px !important;
+    }
+
+}
+
+</style>
+""")
+
+# Softer moonlight glow
+
+if DARK_MODE:
+    st.html("""
+    <style>
+
+    .yenos-logo {
+        animation: none !important;
+        text-shadow:
+            0 0 6px rgba(199,221,251,.4),
+            0 0 16px rgba(157,187,228,.18)
+            !important;
+    }
+
+    .yenos-brand img,
+    .yenos-hero img,
+    .yenos-footer img {
+        animation: none !important;
+        filter:
+            brightness(1.15)
+            drop-shadow(
+                0 0 6px rgba(213,231,255,.5)
+            ) !important;
+    }
+
+    </style>
+    """)
