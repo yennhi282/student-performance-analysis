@@ -364,3 +364,116 @@ if DARK_MODE:
 
     </style>
     """)
+
+# ==================================================
+# YENOS — COMPACT SIDEBAR ONLY
+# ==================================================
+
+st.html("""
+<style>
+
+/* Move sidebar content upward */
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.5rem !important;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stVerticalBlock"] {
+    gap: 0.5rem !important;
+}
+
+
+/* Smaller sidebar brand */
+
+[data-testid="stSidebar"] .yenos-brand {
+    padding: 0 4px 6px !important;
+    margin: 0 !important;
+}
+
+
+/* Smaller moon, stars and ribbon */
+
+[data-testid="stSidebar"] .yenos-brand img,
+[data-testid="stSidebar"] .yenos-brand svg {
+    width: 85px !important;
+    max-width: 85px !important;
+    height: auto !important;
+}
+
+
+/* Smaller YENOS wordmark */
+
+[data-testid="stSidebar"] .yenos-logo {
+    font-size: 30px !important;
+    letter-spacing: 7px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    margin: 4px 0 !important;
+}
+
+
+/* Smaller slogan */
+
+[data-testid="stSidebar"] .yenos-tag {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    margin: 4px 0 !important;
+}
+
+
+/* Compact appearance switch */
+
+[data-testid="stSidebar"]
+.st-key-yenos_theme label {
+    padding: 4px 7px !important;
+    min-height: 28px !important;
+}
+
+[data-testid="stSidebar"]
+.st-key-yenos_theme label p {
+    font-size: 12px !important;
+}
+
+
+/* Daylight and Moonlight caption */
+
+[data-testid="stSidebar"] .yenos-mood {
+    font-size: 12px !important;
+    padding: 2px 0 !important;
+    margin: 0 !important;
+}
+
+
+/* Reduce divider spacing */
+
+[data-testid="stSidebar"] hr {
+    margin: 10px 0 !important;
+}
+
+
+/* Compact navigation */
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label p {
+    font-size: 13px !important;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label {
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+}
+
+
+/* Sidebar captions */
+
+[data-testid="stSidebar"]
+[data-testid="stCaptionContainer"] p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+</style>
+""")
