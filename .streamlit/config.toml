@@ -1,7 +1,7 @@
-st.sidebar.segmented_control(
-    "Appearance",
-    options=["☀ Daylight", "☾ Moonlight"],
-    selection_mode="single",
-    key="yenos_theme",
-    label_visibility="collapsed"
-)
+[theme]
+base = "light"
+primaryColor = "#344D66"
+backgroundColor = "#FCFAF6"
+secondaryBackgroundColor = "#EAF1F7"
+textColor = "#344D66"
+font = "sans serif"
