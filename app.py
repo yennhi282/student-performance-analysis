@@ -253,7 +253,7 @@ def load_model(scenario):
 # SIDEBAR
 # ==================================================
 
-st.sidebar.markdown(
+st.sidebar.html(
     f"""
     <div class="yenos-brand">
 
@@ -313,7 +313,7 @@ st.sidebar.markdown(
 # YENOS HERO BANNER
 # ==================================================
 
-st.markdown(
+st.html(
     f"""
     <div class="yenos-hero">
 
@@ -332,10 +332,8 @@ st.markdown(
         </div>
 
     </div>
-    """,
-    unsafe_allow_html=True
+      """
 )
-
 
 # ==================================================
 # CHART CONFIGURATION
@@ -1254,7 +1252,7 @@ elif page == "Research Findings":
 
 st.divider()
 
-st.markdown(
+st.html(
     f"""
     <div class="yenos-footer">
 
@@ -1307,6 +1305,5 @@ st.markdown(
         © 2026 YENOS
 
     </div>
-    """,
-    unsafe_allow_html=True
+    """
 )
