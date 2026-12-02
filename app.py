@@ -158,89 +158,44 @@ h1, h2, h3 {
 # Crescent Moon + Stars + Silk Ribbon
 # ==================================================
 
-ORNAMENT = """
-<svg viewBox="0 0 220 92"
-     width="160"
-     xmlns="http://www.w3.org/2000/svg"
-     aria-hidden="true">
 
-    <!-- Crescent Moon -->
+import base64
 
-    <path
-        d="M116 6 A25 25 0 1 0 135 44
-           A23 23 0 0 1 116 6Z"
-        fill="#91B5D2"
-    />
+ORNAMENT_SVG = """
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100">
+    <defs>
+        <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D6E5F3"/>
+            <stop offset="100%" stop-color="#91B5D2"/>
+        </linearGradient>
+    </defs>
 
-    <!-- Stars -->
+    <path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z"
+          fill="url(#moon)"/>
 
-    <g fill="#7899B7">
-
-        <path d="
-            M65 12
-            Q65 23 76 23
-            Q65 23 65 34
-            Q65 23 54 23
-            Q65 23 65 12Z
-        "/>
-
-        <path d="
-            M157 5
-            Q157 13 165 13
-            Q157 13 157 21
-            Q157 13 149 13
-            Q157 13 157 5Z
-        "/>
-
-        <path d="
-            M174 34
-            Q174 42 182 42
-            Q174 42 174 50
-            Q174 42 166 42
-            Q174 42 174 34Z
-        "/>
-
+    <g fill="#91B5D2">
+        <path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/>
+        <path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/>
+        <path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/>
+        <circle cx="48" cy="43" r="2"/>
+        <circle cx="150" cy="45" r="2"/>
+        <circle cx="85" cy="8" r="1.5"/>
     </g>
 
-    <!-- Silk Ribbon -->
-
-    <g fill="#C6DCEC"
-       stroke="#7899B7"
-       stroke-width="1.2">
-
-        <path d="
-            M110 65
-            C73 39 70 79 110 65
-            C147 39 150 79 110 65Z
-        "/>
-
-        <path d="
-            M106 66
-            Q89 78 90 90
-            L98 85
-            L102 90
-            Q100 77 114 66Z
-        "/>
-
-        <path d="
-            M114 66
-            Q131 78 130 90
-            L122 85
-            L118 90
-            Q120 77 106 66Z
-        "/>
-
-        <ellipse
-            cx="110"
-            cy="65"
-            rx="5"
-            ry="6"
-        />
-
+    <g fill="#C6DCEC" stroke="#7899B7" stroke-width="1.2">
+        <path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/>
+        <path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/>
+        <path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/>
+        <ellipse cx="110" cy="65" rx="5" ry="6"/>
     </g>
-
 </svg>
 """
+
+encoded_svg = base64.b64encode(
+    ORNAMENT_SVG.encode("utf-8")
+).decode("utf-8")
+
+ORNAMENT = f'<img src="data:image/svg+xml;base64,{encoded_svg}" width="160" alt="YENOS Moon and Ribbon">'
 
 
 # ==================================================
