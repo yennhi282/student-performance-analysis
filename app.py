@@ -157,4 +157,16 @@ elif page=='Predictive Analytics':
         if col in features:
             input_data[col]=st.slider(label,lo,hi,int(input_data[col].iloc[0]),key=f'{scenario}_{student_id}_{col}')
     with st.expander('View Complete Model Input'): show_table(input_data)
-    if st.button('Predict Final Grade',type='primary'):
+   
+    if st.button("Predict Final Grade", type="primary"):
+        prediction = model.predict(input_data)[0]
+
+        st.metric(
+            "Predicted Final Grade",
+            f"{prediction:.2f} / 20"
+        )
+
+        st.caption(
+            "Educational demonstration only. "
+            "Predictions may fall outside the grade scale."
+        )
