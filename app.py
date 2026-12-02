@@ -1064,6 +1064,111 @@ st.sidebar.html(
 )
 
 # ==================================================
+# YENOS — FINAL UI OVERRIDES
+# ==================================================
+
+st.html("""
+<style>
+
+/* PILL THEME SWITCH */
+
+[data-testid="stSegmentedControl"]
+[data-baseweb="button-group"] {
+    border-radius: 999px !important;
+    overflow: hidden;
+}
+
+[data-testid="stSegmentedControl"] button {
+    border-radius: 999px !important;
+    margin: 3px !important;
+    padding: 8px 12px !important;
+    background: var(--yenos-surface) !important;
+    color: var(--yenos-text) !important;
+    border: 1px solid var(--yenos-border) !important;
+}
+
+[data-testid="stSegmentedControl"] button * {
+    color: var(--yenos-text) !important;
+}
+
+/* SELECTED THEME */
+
+[data-testid="stSegmentedControl"]
+button[aria-pressed="true"],
+
+[data-testid="stSegmentedControl"]
+button[data-testid*="Active"] {
+    background: var(--yenos-active) !important;
+    border-radius: 999px !important;
+    color: var(--yenos-active-text) !important;
+    box-shadow: 0 0 10px rgba(145,181,210,.20);
+}
+
+[data-testid="stSegmentedControl"]
+button[aria-pressed="true"] *,
+
+[data-testid="stSegmentedControl"]
+button[data-testid*="Active"] * {
+    color: var(--yenos-active-text) !important;
+}
+
+/* DROPDOWN — FULL COLOR OVERRIDE */
+
+.stSelectbox [data-baseweb="select"],
+.stSelectbox [data-baseweb="select"] > div,
+.stSelectbox [data-baseweb="select"] > div > div,
+.stSelectbox [data-baseweb="select"] input,
+.stSelectbox [role="combobox"] {
+    background: var(--yenos-surface) !important;
+    background-color: var(--yenos-surface) !important;
+    color: var(--yenos-text) !important;
+    border-color: var(--yenos-border) !important;
+    box-shadow: none !important;
+}
+
+.stSelectbox [data-baseweb="select"] * {
+    color: var(--yenos-text) !important;
+}
+
+.stSelectbox [data-baseweb="select"] svg {
+    fill: var(--yenos-text) !important;
+}
+
+/* DROPDOWN MENU */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="menu"] li,
+[role="listbox"],
+[role="option"] {
+    background: var(--yenos-surface) !important;
+    color: var(--yenos-text) !important;
+}
+
+[role="option"]:hover {
+    background: var(--yenos-hover) !important;
+}
+
+/* SIDEBAR SPACING */
+
+[data-testid="stSidebar"]
+[data-testid="stVerticalBlock"] {
+    gap: 0.65rem;
+}
+
+.yenos-brand {
+    margin-bottom: 0 !important;
+}
+
+.yenos-mood {
+    padding: 0 0 8px !important;
+    margin-top: 0 !important;
+}
+
+</style>
+""")
+
+# ==================================================
 # YENOS HERO BANNER
 # ==================================================
 
