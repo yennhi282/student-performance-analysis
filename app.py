@@ -21,21 +21,16 @@ st.set_page_config(
 
 BASE = Path(__file__).resolve().parent
 
+
 # ==================================================
 # DAYLIGHT & MOONLIGHT MODE
 # ==================================================
-
 if "yenos_theme" not in st.session_state:
     st.session_state.yenos_theme = "☀ Daylight"
 
-theme = st.sidebar.radio(
-    "Appearance",
-    ["☀ Daylight", "☾ Moonlight"],
-    horizontal=True,
-    key="yenos_theme"
+DARK_MODE = (
+    st.session_state.yenos_theme == "☾ Moonlight"
 )
-
-DARK_MODE = theme == "☾ Moonlight"
 
 # ==================================================
 # BRAND COLOR PALETTE
@@ -443,6 +438,460 @@ if DARK_MODE:
 
     </style>
     """)
+
+# ==================================================
+# YENOS — PREMIUM UI REFINEMENT
+# ==================================================
+
+if DARK_MODE:
+
+    UI_BG = "#111C2C"
+    UI_SURFACE = "#1B2B40"
+    UI_HOVER = "#293E56"
+    UI_TEXT = "#E3EDFF"
+    UI_MUTED = "#B5C6DB"
+    UI_BORDER = "#394D65"
+    UI_ACCENT = "#C6DCEC"
+    UI_ACTIVE = "#D5E7FF"
+    UI_ACTIVE_TEXT = "#263B52"
+    UI_TRACK = "#394D65"
+
+else:
+
+    UI_BG = "#FCFAF6"
+    UI_SURFACE = "#EAF1F7"
+    UI_HOVER = "#DCE8F2"
+    UI_TEXT = "#344D66"
+    UI_MUTED = "#526D85"
+    UI_BORDER = "#D6DCE5"
+    UI_ACCENT = "#7899B7"
+    UI_ACTIVE = "#FFFFFF"
+    UI_ACTIVE_TEXT = "#344D66"
+    UI_TRACK = "#D6DCE5"
+
+
+st.html(f"""
+<style>
+
+:root {{
+    --yenos-bg: {UI_BG};
+    --yenos-surface: {UI_SURFACE};
+    --yenos-hover: {UI_HOVER};
+    --yenos-text: {UI_TEXT};
+    --yenos-muted: {UI_MUTED};
+    --yenos-border: {UI_BORDER};
+    --yenos-accent: {UI_ACCENT};
+    --yenos-active: {UI_ACTIVE};
+    --yenos-active-text: {UI_ACTIVE_TEXT};
+    --yenos-track: {UI_TRACK};
+}}
+
+
+/* =====================================
+   01. PAGE SPACING
+   ===================================== */
+
+[data-testid="stMainBlockContainer"],
+section.main .block-container {{
+    padding-top: 2.6rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1450px;
+}}
+
+[data-testid="stSidebarContent"] {{
+    padding-top: 0.5rem !important;
+}}
+
+[data-testid="stSidebarUserContent"] {{
+    padding-top: 1rem !important;
+}}
+
+.yenos-brand {{
+    padding: 8px 8px 12px !important;
+}}
+
+.yenos-hero {{
+    padding: 22px 16px !important;
+    margin-bottom: 10px !important;
+}}
+
+.yenos-mood {{
+    text-align: center;
+    color: var(--yenos-muted);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    padding: 2px 0 12px;
+}}
+
+
+/* =====================================
+   02. PILL-SHAPED THEME SWITCH
+   ===================================== */
+
+[data-testid="stSidebar"]
+[data-testid="stSegmentedControl"]
+[role="group"] {{
+    display: flex;
+    width: 100%;
+    background: var(--yenos-surface);
+    border: 1px solid var(--yenos-border);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stSegmentedControl"] button {{
+    flex: 1;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--yenos-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    min-height: 36px;
+    box-shadow: none;
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stSegmentedControl"]
+button[aria-pressed="true"],
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-segmented_controlActive"] {{
+    background: var(--yenos-active) !important;
+    color: var(--yenos-active-text) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.10);
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stSegmentedControl"]
+button[aria-pressed="true"] p,
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-segmented_controlActive"] p {{
+    color: var(--yenos-active-text) !important;
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stSegmentedControl"] button:hover {{
+    background: var(--yenos-hover);
+}}
+
+
+/* =====================================
+   03. SIDEBAR NAVIGATION
+   ===================================== */
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label {{
+    padding: 7px 10px;
+    border-radius: 10px;
+    margin: 2px 0;
+    cursor: pointer;
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label:hover {{
+    background: var(--yenos-hover);
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label:has(input:checked) {{
+    background: var(--yenos-hover);
+}}
+
+[data-testid="stSidebar"]
+[data-testid="stRadio"] label p {{
+    color: var(--yenos-text) !important;
+}}
+
+
+/* =====================================
+   04. DROPDOWN & SELECT BOX
+   ===================================== */
+
+[data-baseweb="select"],
+[data-baseweb="select"] > div,
+[data-baseweb="select"] [role="combobox"] {{
+    background-color: var(--yenos-surface) !important;
+    color: var(--yenos-text) !important;
+    border-color: var(--yenos-border) !important;
+    border-radius: 10px !important;
+}}
+
+[data-baseweb="select"] > div > div,
+[data-baseweb="select"] input,
+[data-baseweb="select"] span {{
+    background-color: transparent !important;
+    color: var(--yenos-text) !important;
+}}
+
+[data-baseweb="select"] svg {{
+    fill: var(--yenos-text) !important;
+    color: var(--yenos-text) !important;
+}}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"],
+[role="option"] {{
+    background-color: var(--yenos-surface) !important;
+    color: var(--yenos-text) !important;
+}}
+
+[role="option"] * {{
+    color: var(--yenos-text) !important;
+}}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {{
+    background: var(--yenos-hover) !important;
+}}
+
+
+/* =====================================
+   05. SLIDERS
+   ===================================== */
+
+[data-testid="stSlider"] {{
+    color: var(--yenos-text) !important;
+}}
+
+[data-testid="stSlider"] p,
+[data-testid="stSlider"] span {{
+    color: var(--yenos-text) !important;
+}}
+
+[data-testid="stSlider"]
+[data-testid="stTickBarMin"],
+
+[data-testid="stSlider"]
+[data-testid="stTickBarMax"] {{
+    color: var(--yenos-muted) !important;
+}}
+
+[data-baseweb="slider"] [role="slider"] {{
+    background-color: var(--yenos-accent) !important;
+    border: 2px solid var(--yenos-accent) !important;
+    box-shadow: 0 0 8px rgba(145,181,210,.25);
+}}
+
+
+/* =====================================
+   06. DATA TABLE CONTAINERS
+   ===================================== */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {{
+    border: 1px solid var(--yenos-border);
+    border-radius: 12px;
+    overflow: hidden;
+}}
+
+.yenos-table-wrapper {{
+    width: 100%;
+    max-height: 420px;
+    overflow: auto;
+    border: 1px solid var(--yenos-border);
+    border-radius: 12px;
+    background: var(--yenos-bg);
+}}
+
+.yenos-table {{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    color: var(--yenos-text);
+}}
+
+.yenos-table th {{
+    background: var(--yenos-surface);
+    color: var(--yenos-text);
+    font-weight: 600;
+    padding: 12px;
+    border-bottom: 1px solid var(--yenos-border);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;
+}}
+
+.yenos-table td {{
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--yenos-border);
+    color: var(--yenos-text);
+    white-space: nowrap;
+}}
+
+.yenos-table tbody tr:hover {{
+    background: var(--yenos-hover);
+}}
+
+
+/* =====================================
+   07. EXPANDERS
+   ===================================== */
+
+[data-testid="stExpander"] details {{
+    background: var(--yenos-surface) !important;
+    border: 1px solid var(--yenos-border) !important;
+    border-radius: 12px;
+}}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p {{
+    color: var(--yenos-text) !important;
+}}
+
+
+/* =====================================
+   08. ALERTS & INFORMATION BOXES
+   ===================================== */
+
+[data-testid="stAlert"] {{
+    background: var(--yenos-surface) !important;
+    border: 1px solid var(--yenos-border);
+    border-radius: 12px;
+}}
+
+[data-testid="stAlert"] p {{
+    color: var(--yenos-text) !important;
+}}
+
+
+/* =====================================
+   09. BUTTONS
+   ===================================== */
+
+.stButton button,
+.stDownloadButton button {{
+    border-radius: 12px !important;
+    border-color: var(--yenos-border) !important;
+}}
+
+.stButton button:hover,
+.stDownloadButton button:hover {{
+    box-shadow: 0 3px 12px rgba(145,181,210,.18);
+    transform: translateY(-1px);
+}}
+
+
+/* =====================================
+   10. SMOOTH TRANSITIONS
+   ===================================== */
+
+.stApp,
+[data-testid="stMain"],
+[data-testid="stSidebar"],
+[data-testid="stHeader"],
+[data-testid="stMetric"],
+[data-baseweb="select"] > div,
+.yenos-hero,
+.yenos-brand,
+.yenos-logo,
+.yenos-tag,
+.yenos-footer,
+.yenos-table-wrapper,
+button,
+h1, h2, h3 {{
+    transition:
+        background-color .4s ease,
+        color .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease,
+        text-shadow .4s ease,
+        filter .4s ease;
+}}
+
+
+/* =====================================
+   11. ELEGANT SCROLLBAR
+   ===================================== */
+
+::-webkit-scrollbar {{
+    width: 7px;
+    height: 7px;
+}}
+
+::-webkit-scrollbar-track {{
+    background: var(--yenos-bg);
+}}
+
+::-webkit-scrollbar-thumb {{
+    background: var(--yenos-border);
+    border-radius: 20px;
+}}
+
+::-webkit-scrollbar-thumb:hover {{
+    background: var(--yenos-accent);
+}}
+
+
+/* =====================================
+   12. KEYBOARD ACCESSIBILITY
+   ===================================== */
+
+button:focus-visible,
+[role="slider"]:focus-visible,
+[role="combobox"]:focus-visible {{
+    outline: 2px solid var(--yenos-accent);
+    outline-offset: 3px;
+}}
+
+
+/* =====================================
+   13. MOBILE RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 768px) {{
+
+    [data-testid="stMainBlockContainer"] {{
+        padding-top: 2.5rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }}
+
+    .yenos-hero {{
+        padding: 18px 10px !important;
+    }}
+
+    .yenos-logo {{
+        font-size: 32px !important;
+        letter-spacing: 6px !important;
+    }}
+
+    h1 {{
+        font-size: 32px !important;
+    }}
+
+    [data-testid="stMetric"] {{
+        padding: 12px !important;
+    }}
+
+}}
+
+
+/* =====================================
+   14. REDUCED MOTION
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {{
+
+    .stApp *,
+    .stApp *::before,
+    .stApp *::after {{
+        animation: none !important;
+        transition: none !important;
+    }}
+
+}}
+
+</style>
+""")
+
 # ==================================================
 # SIGNATURE ORNAMENT
 # Crescent Moon + Stars + Silk Ribbon
@@ -594,6 +1043,25 @@ st.sidebar.markdown(
     "☾ ── ୨ৎ ── ✧"
 )
 
+# YENOS APPEARANCE SWITCH
+
+st.sidebar.segmented_control(
+    "Appearance",
+    options=["☀ Daylight", "☾ Moonlight"],
+    selection_mode="single",
+    key="yenos_theme",
+    label_visibility="collapsed",
+    on_change=lambda: None
+)
+
+if DARK_MODE:
+    mood = "Luminous by night."
+else:
+    mood = "Elegant by day."
+
+st.sidebar.html(
+    f'<div class="yenos-mood">{mood}</div>'
+)
 
 # ==================================================
 # YENOS HERO BANNER
