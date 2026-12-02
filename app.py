@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -364,3 +363,10 @@ st.caption(
     "Student Performance Analysis | "
     "Applied Statistics Portfolio Project"
 )
+[theme]
+base = "light"
+primaryColor = "#344D66"
+backgroundColor = "#FCFAF6"
+secondaryBackgroundColor = "#EAF1F7"
+textColor = "#344D66"
+font = "sans serif"
