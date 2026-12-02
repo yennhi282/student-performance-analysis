@@ -253,24 +253,20 @@ def load_model(scenario):
 # SIDEBAR
 # ==================================================
 
+
 st.sidebar.html(
     f"""
     <div class="yenos-brand">
-
         {ORNAMENT}
-
         <div class="yenos-logo">
             YENOS
         </div>
-
         <div class="yenos-tag">
             Small beginnings.<br>
             Lasting value.
         </div>
-
     </div>
-    """,
-    unsafe_allow_html=True
+    """
 )
 
 st.sidebar.caption(
@@ -316,23 +312,18 @@ st.sidebar.markdown(
 st.html(
     f"""
     <div class="yenos-hero">
-
         {ORNAMENT}
-
         <div class="yenos-logo">
             YENOS
         </div>
-
         <div class="yenos-kicker">
             THE RESEARCH COLLECTION · NO. 001
         </div>
-
         <div class="yenos-tag">
             Small beginnings. Lasting value.
         </div>
-
     </div>
-      """
+    """
 )
 
 # ==================================================
