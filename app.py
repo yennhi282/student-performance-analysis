@@ -140,7 +140,34 @@ elif page=='Exploratory Analysis':
 elif page=='Statistical Analysis':
     st.title('Statistical Analysis'); st.markdown('Hypothesis testing and statistical inference.')
     show_table(result('statistical_tests.csv'),True)
-    st.info('Interpret statistical significance alongside effect sizes, assumptions and practical relevance.')
+   
+    is_moonlight = (
+        st.session_state.get("yenos_theme") == "☾ Moonlight"
+    )
+
+    note_bg = "#1B2B40" if is_moonlight else "#EAF1F7"
+    note_text = "#D5E7FF" if is_moonlight else "#344D66"
+    note_border = "#394D65" if is_moonlight else "#D6DCE5"
+
+    st.html(f"""
+    <div style="
+        background-color: {note_bg};
+        border: 1px solid {note_border};
+        border-radius: 12px;
+        padding: 16px 20px;
+        font-size: 14px;
+        line-height: 1.7;
+    ">
+        <div style="color: {note_text} !important;">
+            <strong>✧ Statistical Interpretation</strong>
+            <div style="margin-top: 6px;">
+                Interpret statistical significance alongside
+                effect sizes, assumptions and practical relevance.
+            </div>
+        </div>
+    </div>
+    """)
+
 elif page=='Predictive Analytics':
     st.title('Predictive Analytics')
     performance=result('model_performance.csv'); best=result('best_models.csv')
