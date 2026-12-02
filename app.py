@@ -22,15 +22,44 @@ st.set_page_config(
 BASE = Path(__file__).resolve().parent
 
 # ==================================================
+# DAYLIGHT & MOONLIGHT MODE
+# ==================================================
+
+if "yenos_theme" not in st.session_state:
+    st.session_state.yenos_theme = "☀ Daylight"
+
+theme = st.sidebar.radio(
+    "Appearance",
+    ["☀ Daylight", "☾ Moonlight"],
+    horizontal=True,
+    key="yenos_theme"
+)
+
+DARK_MODE = theme == "☾ Moonlight"
+
+# ==================================================
 # BRAND COLOR PALETTE
 # ==================================================
 
-BLUE = "#91B5D2"
-SAGE = "#A8BFA2"
-INK = "#344D66"
-IVORY = "#FCFAF6"
-PINK = "#F1DFE6"
-SILVER = "#D6DCE5"
+
+if DARK_MODE:
+
+    BLUE = "#9DBBE4"
+    SAGE = "#91B7AB"
+    INK = "#E3EDFF"
+    IVORY = "#111C2C"
+    PINK = "#C9ADC9"
+    SILVER = "#394D65"
+
+else:
+
+    BLUE = "#91B5D2"
+    SAGE = "#A8BFA2"
+    INK = "#344D66"
+    IVORY = "#FCFAF6"
+    PINK = "#F1DFE6"
+    SILVER = "#D6DCE5"
+
 
 # ==================================================
 # CUSTOM CSS
@@ -153,6 +182,267 @@ h1, h2, h3 {
 """, unsafe_allow_html=True)
 
 
+# ==================================================
+# MOONLIGHT EDITION — DARK MODE CSS
+# ==================================================
+
+if DARK_MODE:
+
+    st.html("""
+    <style>
+
+    /* MAIN BACKGROUND */
+
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {
+        background: #111C2C !important;
+        color: #E3EDFF !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(17,28,44,0.95) !important;
+    }
+
+    /* SIDEBAR */
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(
+            180deg,
+            #17263D,
+            #111C2C
+        ) !important;
+
+        border-right: 1px solid #394D65;
+    }
+
+    /* TYPOGRAPHY */
+
+    h1, h2, h3, h4 {
+        color: #E3EDFF !important;
+    }
+
+    .stMarkdown p,
+    .stCaption,
+    [data-testid="stCaptionContainer"],
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stRadio"] label,
+    [data-testid="stRadio"] label p {
+        color: #C3D1E6 !important;
+    }
+
+    /* HERO BANNER */
+
+    .yenos-hero {
+
+        background: radial-gradient(
+            ellipse at 50% 20%,
+            rgba(157,187,228,0.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #15243C,
+            #101A2C 60%,
+            #203C40
+        ) !important;
+
+        border: 1px solid #536781 !important;
+
+        box-shadow:
+            0 0 30px rgba(157,187,228,0.07),
+            inset 0 0 35px rgba(157,187,228,0.04);
+
+    }
+
+    /* LUMINOUS YENOS LOGO */
+
+    .yenos-logo {
+
+        color: #E7EFFF !important;
+
+        text-shadow:
+            0 0 8px rgba(199,221,251,0.65),
+            0 0 20px rgba(157,187,228,0.35),
+            0 0 40px rgba(157,187,228,0.15);
+
+        animation: yenos-glow 6s ease-in-out infinite;
+
+    }
+
+    .yenos-tag,
+    .yenos-kicker,
+    .yenos-footer {
+        color: #C3D1E6 !important;
+    }
+
+    /* MOON, RIBBON & STARS */
+
+    .yenos-brand img,
+    .yenos-hero img,
+    .yenos-footer img {
+
+        filter:
+            brightness(1.35)
+            drop-shadow(
+                0 0 6px rgba(213,231,255,0.85)
+            )
+            drop-shadow(
+                0 0 18px rgba(157,187,228,0.35)
+            );
+
+        animation: moonlight 6s ease-in-out infinite;
+
+    }
+
+    /* METRIC CARDS */
+
+    [data-testid="stMetric"] {
+
+        background: #20344D !important;
+        border: 1px solid #394D65 !important;
+
+        box-shadow:
+            0 4px 15px rgba(0,0,0,0.12);
+
+    }
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] p {
+        color: #E3EDFF !important;
+    }
+
+    [data-testid="stHorizontalBlock"]
+    > div:nth-child(2)
+    [data-testid="stMetric"] {
+        background: #233B38 !important;
+    }
+
+    [data-testid="stHorizontalBlock"]
+    > div:nth-child(3)
+    [data-testid="stMetric"] {
+        background: #393044 !important;
+    }
+
+    [data-testid="stHorizontalBlock"]
+    > div:nth-child(4)
+    [data-testid="stMetric"] {
+        background: #293448 !important;
+    }
+
+    /* SELECT BOXES */
+
+    [data-baseweb="select"] > div {
+        background-color: #20344D !important;
+        color: #E3EDFF !important;
+        border-color: #536781 !important;
+    }
+
+    [data-baseweb="select"] span,
+    [data-baseweb="select"] input {
+        color: #E3EDFF !important;
+    }
+
+    [data-baseweb="popover"],
+    [data-baseweb="menu"],
+    [role="listbox"],
+    [role="option"] {
+        background: #20344D !important;
+        color: #E3EDFF !important;
+    }
+
+    [role="option"]:hover {
+        background: #394D65 !important;
+    }
+
+    /* BUTTONS */
+
+    .stButton button,
+    .stDownloadButton button {
+
+        background: #20344D !important;
+        color: #E3EDFF !important;
+        border: 1px solid #536781 !important;
+
+    }
+
+    .stButton button[kind="primary"] {
+
+        background: #C6DCEC !important;
+        color: #111C2C !important;
+
+        box-shadow:
+            0 0 15px rgba(157,187,228,0.25);
+
+    }
+
+    .stButton button[kind="primary"] p {
+        color: #111C2C !important;
+    }
+
+    /* DIVIDERS */
+
+    hr {
+        border-color: #394D65 !important;
+    }
+
+    /* ANIMATION */
+
+    @keyframes yenos-glow {
+
+        0%, 100% {
+            text-shadow:
+                0 0 8px rgba(199,221,251,0.5),
+                0 0 20px rgba(157,187,228,0.2);
+        }
+
+        50% {
+            text-shadow:
+                0 0 12px rgba(199,221,251,0.8),
+                0 0 30px rgba(157,187,228,0.4);
+        }
+
+    }
+
+    @keyframes moonlight {
+
+        0%, 100% {
+
+            filter:
+                brightness(1.25)
+                drop-shadow(
+                    0 0 6px rgba(213,231,255,0.6)
+                );
+
+        }
+
+        50% {
+
+            filter:
+                brightness(1.45)
+                drop-shadow(
+                    0 0 12px rgba(213,231,255,0.9)
+                );
+
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .yenos-logo,
+        .yenos-brand img,
+        .yenos-hero img,
+        .yenos-footer img {
+            animation: none !important;
+        }
+
+    }
+
+    </style>
+    """)
 # ==================================================
 # SIGNATURE ORNAMENT
 # Crescent Moon + Stars + Silk Ribbon
@@ -330,7 +620,14 @@ st.html(
 # CHART CONFIGURATION
 # ==================================================
 
+
 def show_chart(chart):
+
+    grid_color = (
+        "#35445A"
+        if DARK_MODE
+        else "#E3E9EF"
+    )
 
     chart = (
         chart
@@ -340,12 +637,16 @@ def show_chart(chart):
         .configure_axis(
             labelColor=INK,
             titleColor=INK,
-            gridColor="#E3E9EF",
-            domainColor="#D6DCE5"
+            gridColor=grid_color,
+            domainColor=SILVER,
+            tickColor=SILVER
         )
         .configure_legend(
             labelColor=INK,
             titleColor=INK
+        )
+        .configure_title(
+            color=INK
         )
         .configure(
             background=IVORY
@@ -357,7 +658,6 @@ def show_chart(chart):
         use_container_width=True,
         theme=None
     )
-
 
 # ==================================================
 # SUBJECT SELECTOR
