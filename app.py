@@ -1128,6 +1128,33 @@ def show_chart(chart):
     )
 
 # ==================================================
+# YENOS THEMED DATA TABLE
+# ==================================================
+
+def show_table(
+    data,
+    hide_index=False,
+    use_container_width=True
+):
+
+    table_html = data.to_html(
+        index=not hide_index,
+        classes="yenos-table",
+        border=0,
+        escape=True
+    )
+
+    st.html(
+        f"""
+        <div class="yenos-table-wrapper"
+             tabindex="0"
+             aria-label="Research data table">
+            {table_html}
+        </div>
+        """
+    )
+
+# ==================================================
 # SUBJECT SELECTOR
 # ==================================================
 
@@ -1784,7 +1811,7 @@ elif page == "Predictive Analytics":
         "View Complete Model Input"
     ):
 
-        st.dataframe(
+       show_table(
             input_data,
             use_container_width=True
         )
