@@ -339,7 +339,7 @@ h3 {
 
 # Softer moonlight glow
 
-if DARK_MODE:
+if st.session_state.get("yenos_theme") == "☾ Moonlight":
     st.html("""
     <style>
 
@@ -376,7 +376,7 @@ st.html("""
 
 [data-testid="stSidebarUserContent"] {
     padding-top: 0 !important;
-    margin-top: -24px !important;
+    margin-top: -12px !important;
 }
 
 [data-testid="stSidebar"]
