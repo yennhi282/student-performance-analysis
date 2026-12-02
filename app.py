@@ -478,3 +478,28 @@ st.html("""
 
 </style>
 """)
+
+# ==================================================
+# YENOS — ALERT COLOR FIX
+# ==================================================
+
+if st.session_state.get("yenos_theme") == "☾ Moonlight":
+    st.html("""
+    <style>
+
+    [data-testid="stAlert"],
+    [data-testid="stAlert"] [data-baseweb="notification"] {
+        background: #1B2B40 !important;
+        border: 1px solid #394D65 !important;
+        border-radius: 12px !important;
+        color: #D5E7FF !important;
+    }
+
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] div {
+        color: #D5E7FF !important;
+    }
+
+    </style>
+    """)
