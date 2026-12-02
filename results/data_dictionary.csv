@@ -1,0 +1,34 @@
+Variable,Description,Early Prediction,Late Prediction,Target
+school,Student's school,True,True,False
+sex,Student's recorded sex,True,True,False
+age,Student's age,True,True,False
+address,Urban or rural residence,True,True,False
+famsize,Family size category,True,True,False
+Pstatus,Parents' cohabitation status,True,True,False
+Medu,Mother's education level,True,True,False
+Fedu,Father's education level,True,True,False
+Mjob,Mother's occupation,True,True,False
+Fjob,Father's occupation,True,True,False
+reason,Reason for choosing the school,True,True,False
+guardian,Student's guardian,True,True,False
+traveltime,Home-to-school travel time category,True,True,False
+studytime,Weekly study time category,True,True,False
+failures,Number of past class failures,True,True,False
+schoolsup,Extra educational support,True,True,False
+famsup,Family educational support,True,True,False
+paid,Extra paid classes,True,True,False
+activities,Extracurricular activities,True,True,False
+nursery,Nursery school attendance,True,True,False
+higher,Desire to pursue higher education,True,True,False
+internet,Internet access at home,True,True,False
+romantic,Romantic relationship status,True,True,False
+famrel,Quality of family relationships,True,True,False
+freetime,Free time after school,True,True,False
+goout,Going out with friends,True,True,False
+Dalc,Workday alcohol consumption,True,True,False
+Walc,Weekend alcohol consumption,True,True,False
+health,Current health status,True,True,False
+absences,Number of school absences,False,False,False
+G1,First-period grade,False,True,False
+G2,Second-period grade,False,True,False
+G3,Final academic grade,False,False,True

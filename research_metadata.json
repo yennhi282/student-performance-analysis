@@ -1,0 +1,21 @@
+{
+    "brand": "YENOS",
+    "collection": "The Research Collection",
+    "project_number": "001",
+    "project_title": "Student Performance Analytics",
+    "version": "2.0",
+    "slogan": "Small beginnings. Lasting value.",
+    "discipline": "Applied Statistics",
+    "primary_subject": "Mathematics",
+    "comparative_subject": "Portuguese",
+    "significance_level": 0.05,
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 5000,
+    "multiple_testing_method": "Holm",
+    "regression_method": "OLS with HC3 robust standard errors",
+    "prediction_selection_metric": "CV RMSE",
+    "random_seed": 42,
+    "research_type": "Exploratory observational study",
+    "causal_inference": false,
+    "external_validation": false
+}

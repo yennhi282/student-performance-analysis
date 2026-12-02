@@ -1,0 +1,7 @@
+ID,Research Question,Test,H0,H1,Role
+RQ1,Absences and final grades,Pearson Correlation,Population correlation = 0,Population correlation != 0,Primary
+RQ1,Absences and final grades,Spearman Correlation,Population rank correlation = 0,Population rank correlation != 0,Complementary
+RQ2,Gender and final grades,Welch's t-test,Mean female grade = Mean male grade,Mean female grade != Mean male grade,Primary
+RQ3,Study time and final grades,One-way ANOVA,All population means are equal,At least one population mean differs,Primary
+RQ3,Study time and final grades,Kruskal-Wallis,All group distributions are identical,At least one group distribution differs,Complementary
+RQ4,Study time and pass status,Chi-square,Study time and pass status are independent,Study time and pass status are associated,Primary

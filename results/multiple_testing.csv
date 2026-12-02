@@ -1,0 +1,5 @@
+Research Question,Test,Variables,Original P-value,Bonferroni P-value,Holm P-value,BH P-value,Original Decision,Holm Decision,Bonferroni Significant,Holm Significant,BH Significant
+RQ1,Pearson Correlation,Absences vs G3,0.49733179554352747,1.0,0.6638960442703188,0.49733179554352747,Fail to reject H0,Fail to reject H0,False,False,False
+RQ2,Welch's t-test,Gender vs G3,0.03957700303089975,0.158308012123599,0.158308012123599,0.158308012123599,Reject H0,Fail to reject H0,False,False,False
+RQ3,One-way ANOVA,Study Time vs G3,0.1607228096836598,0.6428912387346392,0.48216842905097934,0.3214456193673196,Fail to reject H0,Fail to reject H0,False,False,False
+RQ4,Chi-square,Study Time vs Pass Status,0.3319480221351594,1.0,0.6638960442703188,0.44259736284687917,Fail to reject H0,Fail to reject H0,False,False,False

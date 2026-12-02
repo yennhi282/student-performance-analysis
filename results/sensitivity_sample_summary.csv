@@ -1,0 +1,5 @@
+Scenario,Observations,Excluded,Mean Grade,Median Grade,Standard Deviation
+Full Sample,395,0,10.415189873417722,11.0,4.5814426109978434
+Non-zero Grades,357,38,11.523809523809524,11.0,3.227796940207426
+Restricted Absences,380,15,10.421052631578947,11.0,4.612313329040397
+Without Influential Observations,365,30,10.860273972602739,11.0,4.01366962775672

@@ -109,16 +109,7 @@ def show_chart(chart):
     st.altair_chart(chart,use_container_width=True,theme=None)
 def bars(data,x,y):
     show_chart(alt.Chart(data).mark_bar(color=P['blue'],cornerRadiusEnd=3).encode(x=x,y=y,tooltip=list(data.columns)))
-st.write("YENOS V2 — Loading dashboard")
-
-try:
-    df_math, df_por = load_data()
-    st.success("Datasets loaded successfully")
-except Exception as exc:
-    st.error(f"Dataset loading failed: {exc}")
-    st.stop()
-
-st.write("Current page:", page)
+df_math,df_por=load_data()
 if page=='Overview':
     st.title('Student Performance Analytics')
     st.markdown('An interactive dashboard exploring academic performance through applied statistics, data analytics and machine learning.')
