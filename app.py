@@ -8,7 +8,7 @@ import numpy as np
 import joblib
 import altair as alt
 
-st.set_page_config(page_title='YENOS | Student Performance Analytics', page_icon='☾', layout='wide')
+st.set_page_config(page_title='YENELUNE | Student Performance Analytics', page_icon='☾', layout='wide')
 BASE = Path(__file__).resolve().parent
 if 'yenos_theme' not in st.session_state:
     st.session_state.yenos_theme = 'day'
@@ -26,7 +26,7 @@ h1,h2,h3 {font-family:Georgia,serif!important;color:var(--yt)!important;}
 [data-testid="stCaptionContainer"] p {color:var(--ym)!important;}
 .yenos-brand,.yenos-hero,.yenos-footer {text-align:center;color:var(--yt);padding:16px 8px;}
 .yenos-hero {background:HERO;border:1px solid var(--yl);border-radius:20px;padding:22px 12px;margin-bottom:12px;}
-.yenos-logo {font:38px Georgia,serif;letter-spacing:9px;margin:8px 0;color:var(--yt);}
+.yenos-logo {font:28px Georgia,serif;letter-spacing:4px;margin:8px 0;color:var(--yt);}
 .yenos-tag {font:italic 17px Georgia,serif;color:var(--ym);line-height:1.6;}
 .yenos-kicker {font-size:10px;letter-spacing:3px;margin:8px 0;color:var(--ym);}
 .yenos-mood {text-align:center;font:italic 13px Georgia,serif;color:var(--ym);}
@@ -78,7 +78,7 @@ st.html('<style>'+css+'</style>')
 svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#91B5D2"/><g fill="#91B5D2"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#C6DCEC" stroke="#7899B7" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
 ornament = '<img alt="Moon, ribbon and stars" src="data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()+'">'
 def brand(kind, subtitle=''):
-    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENOS</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
+    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENELUNE</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
 with st.sidebar:
     st.html(brand('brand'))
     st.radio('Appearance', ['day', 'night'],
@@ -207,4 +207,4 @@ else:
     st.subheader('Limitations'); st.markdown('Exploratory observational study; no causal inference or external validation. Predictor availability at the early prediction time is not fully verified. The holdout was drawn from previously explored data. Bootstrap intervals condition on fitted models. Not for high-stakes educational decisions.')
     st.subheader('Data Dictionary'); show_table(result('data_dictionary.csv'),True)
 st.divider(); st.html(brand('footer','PROJECT 001 · STUDENT PERFORMANCE ANALYTICS'))
-st.caption('© 2026 YENOS · Developed by Yenii Tran')
+st.caption('© 2026 YENELUNE · Developed by Yenii Tran')
