@@ -1,0 +1,3 @@
+Grouping Variable,Test,Statistic,P-value,Decision
+sex,Levene's Test,0.06847571965446789,0.7937062862303847,Fail to reject H0
+studytime,Levene's Test,1.291279452281806,0.27701862882516815,Fail to reject H0

@@ -1,4 +1,6 @@
 import base64
+import json
+import html
 from pathlib import Path
 import streamlit as st
 import pandas as pd
@@ -6,12 +8,38 @@ import numpy as np
 import joblib
 import altair as alt
 
-st.set_page_config(page_title='YENOS | Student Performance Analytics', page_icon='☾', layout='wide')
+st.set_page_config(page_title='YENELUNE | Student Performance Analytics', page_icon='☾', layout='wide')
 BASE = Path(__file__).resolve().parent
 if 'yenos_theme' not in st.session_state:
     st.session_state.yenos_theme = 'day'
 DARK = st.session_state.yenos_theme == 'night'
-P = dict(bg='#111C2C', side='#17263D', surface='#20344D', text='#E3EDFF', muted='#B5C6DB', border='#394D65', blue='#9DBBE4', sage='#91B7AB', active='#D5E7FF', hover='#293E56', hero='linear-gradient(120deg,#15243C,#101A2C 60%,#203C40)', cards=['#20344D','#233B38','#393044','#293448']) if DARK else dict(bg='#FCFAF6', side='#EAF1F7', surface='#EAF1F7', text='#344D66', muted='#526D85', border='#D6DCE5', blue='#91B5D2', sage='#A8BFA2', active='#FFFFFF', hover='#DCE8F2', hero='linear-gradient(120deg,#E3EDF7,#FCFAF6 60%,#E9EFE5)', cards=['#E7EFF7','#E9EFE5','#F5E9EF','#EEEFF5'])
+P = dict(
+    bg='#292B38',
+    side='#343644',
+    surface='#3D3E4D',
+    text='#F5F1F8',
+    muted='#DDD6E5',
+    border='#5C586C',
+    blue='#B9A8D0',
+    sage='#A9C4AF',
+    active='#D6C5E4',
+    hover='#484456',
+    hero='linear-gradient(120deg,#343644,#423A50,#35433E)',
+    cards=['#3C3547','#35433E','#453842','#343E4C']
+) if DARK else dict(
+    bg='#E9E6E3',
+    side='#F1EEEB',
+    surface='#E3DFE4',
+    text='#302A38',
+    muted='#49424F',
+    border='#BFB6C4',
+    blue='#A99ABC',
+    sage='#91AA98',
+    active='#FFFFFF',
+    hover='#DED5E5',
+    hero='linear-gradient(120deg,#E1D9E7,#F1EEEB,#DCE3DA)',
+    cards=['#E1D9E7','#DCE3DA','#E7DADD','#D8DFE5']
+)
 css = '''
 :root { --yb: BG; --ys: SURFACE; --yt: TEXT; --ym: MUTED; --yl: BORDER; --ya: BLUE; --yh: HOVER; }
 .stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"] {background:var(--yb)!important;color:var(--yt)!important;}
@@ -24,7 +52,7 @@ h1,h2,h3 {font-family:Georgia,serif!important;color:var(--yt)!important;}
 [data-testid="stCaptionContainer"] p {color:var(--ym)!important;}
 .yenos-brand,.yenos-hero,.yenos-footer {text-align:center;color:var(--yt);padding:16px 8px;}
 .yenos-hero {background:HERO;border:1px solid var(--yl);border-radius:20px;padding:22px 12px;margin-bottom:12px;}
-.yenos-logo {font:38px Georgia,serif;letter-spacing:9px;margin:8px 0;color:var(--yt);}
+.yenos-logo {font:28px Georgia,serif;letter-spacing:4px;margin:8px 0;color:var(--yt);}
 .yenos-tag {font:italic 17px Georgia,serif;color:var(--ym);line-height:1.6;}
 .yenos-kicker {font-size:10px;letter-spacing:3px;margin:8px 0;color:var(--ym);}
 .yenos-mood {text-align:center;font:italic 13px Georgia,serif;color:var(--ym);}
@@ -72,20 +100,191 @@ css = re.sub(r'\b(?:'+'|'.join(values)+r')\b',lambda m:values[m.group()],css)
 if DARK:
     css += '''.yenos-logo{text-shadow:0 0 9px #c7ddfb99,0 0 25px #9dbbe455;}.yenos-brand img,.yenos-hero img,.yenos-footer img{filter:brightness(1.3) drop-shadow(0 0 9px #d5e7ffbb);animation:lunar 6s ease-in-out infinite;}@keyframes lunar{50%{filter:brightness(1.45) drop-shadow(0 0 14px #d5e7ffdd);}}'''
 css += '@media(prefers-reduced-motion:reduce){.stApp *{animation:none!important;transition:none!important;}}'
+
+# YENELUNE CELESTIAL DASHBOARD
+css += """
+.stApp {
+    isolation: isolate;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+.yenos-hero {
+    box-shadow: 0 10px 35px #51415F12;
+}
+
+.yenos-logo {
+    color: var(--yt);
+    letter-spacing: 4px;
+}
+
+[data-testid="stMetric"] {
+    box-shadow: 0 6px 20px #51415F0D;
+}
+
+.yenos-table-wrapper {
+    background: var(--ys);
+}
+
+.yenelune-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.yenelune-cloud {
+    position: absolute;
+    width: 55vw;
+    height: 18vh;
+    border-radius: 50%;
+    background: #FFFFFF;
+    filter: blur(45px);
+    opacity: .3;
+    animation: cloud-drift 25s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift {
+    from {transform: translateX(-8vw);}
+    to {transform: translateX(14vw);}
+}
+
+.yenelune-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #F5EAFB;
+    box-shadow: 0 0 5px #DECDED;
+    animation: star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from {opacity: .12;}
+    to {opacity: .65;}
+}
+
+.yenelune-meteor {
+    position: absolute;
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#F5EAFB);
+    opacity: 0;
+    animation: meteor-flight 16s linear infinite;
+}
+
+@keyframes meteor-flight {
+    0%, 80% {
+        opacity: 0;
+        transform: translate(0,0) rotate(-35deg);
+    }
+    82% {opacity: .7;}
+    88%, 100% {
+        opacity: 0;
+        transform: translate(220px,-154px) rotate(-35deg);
+    }
+}
+
+@media(max-width:768px) {
+    .yenelune-star:nth-child(n+45) {
+        display: none;
+    }
+    .yenos-logo {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .yenelune-sky * {
+        animation: none !important;
+    }
+    .yenelune-star {
+        opacity: .4;
+    }
+}
+"""
+
+if DARK:
+    sky_background = (
+        "radial-gradient(ellipse at 25% 35%,"
+        "#68547765,transparent 55%),"
+        "radial-gradient(ellipse at 85% 75%,"
+        "#71688B40,transparent 45%),"
+        "linear-gradient(145deg,#252735,#343344,#292B38)"
+    )
+
+    sky_elements = []
+
+    for i in range(100):
+        x = (i * 73.71 + 13) % 100
+        y = (i * 43.29 + 7) % 100
+        size = 2.2 if i % 7 == 0 else 1.1
+        delay = -(i % 12) * .37
+
+        sky_elements.append(
+            f'<span class="yenelune-star" '
+            f'style="left:{x}%;top:{y}%;'
+            f'width:{size}px;height:{size}px;'
+            f'animation-delay:{delay}s"></span>'
+        )
+
+    for i in range(2):
+        sky_elements.append(
+            f'<span class="yenelune-meteor" '
+            f'style="left:{25+i*35}%;'
+            f'top:{40+i*20}%;'
+            f'animation-delay:{-i*8}s"></span>'
+        )
+else:
+    sky_background = (
+        "radial-gradient(ellipse at 82% 12%,"
+        "#FFF5DFB0,transparent 38%),"
+        "radial-gradient(ellipse at 15% 60%,"
+        "#D6C8E480,transparent 50%),"
+        "linear-gradient(145deg,#E9E6E3,#E4DCE8,#E9E6E3)"
+    )
+
+    sky_elements = []
+
+    for i in range(4):
+        sky_elements.append(
+            f'<div class="yenelune-cloud" '
+            f'style="left:{i*25-15}%;'
+            f'top:{i*23+8}%;'
+            f'animation-delay:{-i*6}s"></div>'
+        )
+
+if not st.session_state.get("yenelune_motion", True):
+    css += """
+    .yenelune-sky * {
+        animation-play-state: paused !important;
+    }
+    .yenelune-meteor {
+        display: none;
+    }
+    """
+
+
 st.html('<style>'+css+'</style>')
-svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#91B5D2"/><g fill="#91B5D2"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#C6DCEC" stroke="#7899B7" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
+st.html('<div class="yenelune-sky" aria-hidden="true" style="background:'+sky_background+'">'+''.join(sky_elements)+'</div>')
+svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#A99ABC"/><g fill="#A99ABC"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#DED5E5" stroke="#756383" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
 ornament = '<img alt="Moon, ribbon and stars" src="data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()+'">'
 def brand(kind, subtitle=''):
-    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENOS</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
+    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENELUNE</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
 with st.sidebar:
     st.html(brand('brand'))
     st.radio('Appearance', ['day', 'night'],
              format_func=lambda value: '☀ Daylight' if value == 'day' else '☾ Moonlight',
              horizontal=True, key='yenos_theme', label_visibility='visible')
     st.html('<div class="yenos-mood">'+('Luminous by night.' if DARK else 'Elegant by day.')+'</div>')
+    st.toggle("Background effects", value=True, key="yenelune_motion")
     st.caption('Applied Statistics & Data Analytics')
     st.divider()
-    page=st.radio('THE RESEARCH COLLECTION',['Overview','Exploratory Analysis','Statistical Analysis','Predictive Analytics','Research Findings'])
+    page=st.radio('THE RESEARCH COLLECTION',['Overview','Exploratory Analysis','Statistical Analysis','Regression Analysis','Robustness Analysis','Predictive Analytics','Research Findings'])
     st.divider()
     st.markdown('**✧ Project 001**')
     st.caption('Student Performance Analytics')
@@ -127,406 +326,82 @@ if page=='Overview':
         rate=df.assign(Pass=df.G3>=10).groupby('studytime').Pass.mean().mul(100).reset_index(name='Pass rate (%)')
         rate['Study time']=rate.studytime.map({1:'<2 hours',2:'2–5 hours',3:'5–10 hours',4:'>10 hours'})
         show_chart(alt.Chart(rate).mark_bar(color=P['sage'],cornerRadiusEnd=3).encode(x=alt.X('Study time:N',sort=['<2 hours','2–5 hours','5–10 hours','>10 hours']),y=alt.Y('Pass rate (%):Q',scale=alt.Scale(domain=[0,100])),tooltip=['Study time','Pass rate (%)']))
-    st.subheader('Dataset Preview'); show_table(df.head(20))
+    st.subheader('Dataset Preview'); show_table(df[['G1','G2','G3','studytime','absences']].head(20))
 elif page=='Exploratory Analysis':
     st.title('Exploratory Data Analysis')
     subject=st.selectbox('Select Subject',['Mathematics','Portuguese']); df=df_math if subject=='Mathematics' else df_por
     st.subheader('Descriptive Statistics'); show_table(df.describe().round(3))
+    st.subheader('Advanced Grade Statistics'); show_table(result('advanced_descriptive_statistics.csv').round(4),True)
     numerical=df.select_dtypes(include=np.number).columns.tolist()
     feature=st.selectbox('Select Explanatory Variable',[c for c in numerical if c!='G3'])
     show_chart(alt.Chart(df).mark_circle(color=P['blue'],opacity=.65).encode(x=alt.X(feature,type='quantitative'),y='G3:Q',tooltip=[feature,'G3']))
     st.metric('Pearson Correlation',f"{df[feature].corr(df.G3):.4f}"); st.caption('Correlation does not imply causation.')
     st.subheader('Correlation Matrix'); show_table(df[numerical].corr().round(3))
 elif page=='Statistical Analysis':
-    st.title('Statistical Analysis'); st.markdown('Hypothesis testing and statistical inference.')
-    show_table(result('statistical_tests.csv'),True)
-   
-    is_moonlight = (
-        st.session_state.get("yenos_theme") == "☾ Moonlight"
-    )
-
-    note_bg = "#1B2B40" if is_moonlight else "#EAF1F7"
-    note_text = "#D5E7FF" if is_moonlight else "#344D66"
-    note_border = "#394D65" if is_moonlight else "#D6DCE5"
-
-    st.html(f"""
-    <div style="
-        background-color: {note_bg};
-        border: 1px solid {note_border};
-        border-radius: 12px;
-        padding: 16px 20px;
-        font-size: 14px;
-        line-height: 1.7;
-    ">
-        <div style="color: {note_text} !important;">
-            <strong>✧ Statistical Interpretation</strong>
-            <div style="margin-top: 6px;">
-                Interpret statistical significance alongside
-                effect sizes, assumptions and practical relevance.
-            </div>
-        </div>
-    </div>
-    """)
-
+    st.title('Statistical Analysis')
+    st.caption('Primary analysis: Mathematics. Exploratory observational research.')
+    sections={'Hypotheses and tests':['hypotheses','statistical_tests'],'Effect sizes and confidence intervals':['effect_sizes','welch_confidence_interval'],'Multiple testing correction':['multiple_testing','all_tests_correction','correction_summary'],'Assumption checks':['normality_tests','group_normality_tests','variance_tests','correlation_comparison','chi_square_expected_counts']}
+    for tab,(label,names) in zip(st.tabs(list(sections)),sections.items()):
+        with tab:
+            for name in names:
+                st.subheader(name.replace('_',' ').title()); show_table(result(name+'.csv').round(5),True)
+    st.markdown('None of the four primary tests rejects its null hypothesis after Holm correction at 0.05. This does not establish absence of association.')
+elif page=='Regression Analysis':
+    st.title('Regression Analysis')
+    st.caption('Mathematics · OLS · HC3 robust standard errors. Associations are not causal.')
+    show_table(result('regression_comparison.csv').round(4),True)
+    coeff=result('regression_coefficients.csv')
+    chosen=st.selectbox('Model',coeff.Model.unique())
+    subset=coeff[(coeff.Model==chosen)&(coeff.Variable!='Intercept')]
+    show_table(subset.round(5),True)
+    base=alt.Chart(subset).encode(y=alt.Y('Variable:N',sort='-x'))
+    show_chart(base.mark_rule(color=P['blue']).encode(x='CI Lower:Q',x2='CI Upper:Q')+base.mark_point(color=P['sage'],filled=True).encode(x='Coefficient:Q',tooltip=['Variable','Coefficient','CI Lower','CI Upper']))
+    for name in ['nested_model_comparison','regression_diagnostics','vif_results','influence_results']:
+        with st.expander(name.replace('_',' ').title()): show_table(result(name+'.csv').round(5),True)
+elif page=='Robustness Analysis':
+    st.title('Robustness & Sensitivity Analysis')
+    st.caption('Alternative specifications are exploratory; the full sample remains primary.')
+    sections={'Sample sensitivity':['sensitivity_sample_summary','zero_grade_summary','sensitivity_tests','robustness_summary'],'Regression stability':['sensitivity_regression','coefficient_stability','huber_comparison'],'Quantile regression':['quantile_regression'],'Cross-subject comparison':['cross_subject_tests','cross_subject_regression']}
+    for tab,(label,names) in zip(st.tabs(list(sections)),sections.items()):
+        with tab:
+            for name in names:
+                st.subheader(name.replace('_',' ').title()); show_table(result(name+'.csv').round(5),True)
+    st.caption('The subjects may share students; this is not independent external validation.')
 elif page=='Predictive Analytics':
     st.title('Predictive Analytics')
     performance=result('model_performance.csv'); best=result('best_models.csv')
-    st.subheader('Selected Models'); show_table(best.round(4),True)
+    st.subheader('Selected Models — Training CV'); show_table(best.round(4),True)
+    show_table(result('selected_performance.csv').round(4),True)
     metric=st.selectbox('Evaluation Metric',['RMSE','MAE','R2'])
     show_chart(alt.Chart(performance).mark_bar().encode(x='Model:N',xOffset='Scenario:N',y=alt.Y(metric,type='quantitative'),color=alt.Color('Scenario:N',scale=alt.Scale(range=[P['blue'],P['sage']])),tooltip=['Model','Scenario',metric]))
+    for name in ['prediction_improvement','prediction_improvement_ci','cv_results','prediction_error_summary','grade_group_performance','subgroup_performance']:
+        with st.expander(name.replace('_',' ').title()): show_table(result(name+'.csv').round(4),True)
     st.divider(); st.subheader('Interactive Grade Prediction')
-    scenario=st.selectbox('Prediction Scenario',['Early Prediction','Later Prediction'])
-    model=load_model(scenario); features=list(model.feature_names_in_)
-    student_id=st.selectbox('Select an Example Student Record',df_math.index.tolist())
-    input_data=df_math.loc[[student_id],features].copy()
-    st.caption('Modify selected attributes. Other features remain fixed at the example record values.')
+    scenario=st.selectbox('Prediction Scenario',['Early Prediction','Late Prediction'])
+    meta=json.loads((BASE/'model_metadata.json').read_text())
+    features=meta['early_features' if scenario=='Early Prediction' else 'late_features']
+    st.caption('Synthetic demonstration using typical dataset values; no real student is selected. Other attributes remain fixed.')
+    input_data=pd.DataFrame([{c:df_math[c].mode().iloc[0] for c in features}])
     for col,label,lo,hi in [('studytime','Study Time Category',1,4),('failures','Previous Class Failures',0,3),('G1','G1 Grade',0,20),('G2','G2 Grade',0,20)]:
-        if col in features:
-            input_data[col]=st.slider(label,lo,hi,int(input_data[col].iloc[0]),key=f'{scenario}_{student_id}_{col}')
-    with st.expander('View Complete Model Input'): show_table(input_data)
-   
-    if st.button("Predict Final Grade", type="primary"):
-        prediction = model.predict(input_data)[0]
-
-        st.metric(
-            "Predicted Final Grade",
-            f"{prediction:.2f} / 20"
-        )
-
-        st.caption(
-            "Educational demonstration only. "
-            "Predictions may fall outside the grade scale."
-        )
-
-# ==================================================
-# YENOS — QUIET LUXURY REFINEMENT
-# ==================================================
-
-st.html("""
-<style>
-
-/* SIDEBAR LOGO */
-
-[data-testid="stSidebar"] .yenos-brand img {
-    width: 100px !important;
-    max-width: 100px !important;
-}
-
-[data-testid="stSidebar"] .yenos-logo {
-    font-size: 30px !important;
-    font-weight: 400 !important;
-    letter-spacing: 7px !important;
-    line-height: 1.3 !important;
-}
-
-[data-testid="stSidebar"] .yenos-tag {
-    font-size: 14px !important;
-    font-weight: 400 !important;
-    line-height: 1.5 !important;
-}
-
-.yenos-brand {
-    padding: 4px 0 8px !important;
-    margin-bottom: 0 !important;
-}
-
-
-/* SIDEBAR SPACING */
-
-[data-testid="stSidebarUserContent"] {
-    padding-top: 0.5rem !important;
-}
-
-[data-testid="stSidebar"]
-[data-testid="stVerticalBlock"] {
-    gap: 0.5rem !important;
-}
-
-[data-testid="stSidebar"] hr {
-    margin: 12px 0 !important;
-}
-
-
-/* COMPACT THEME SWITCH */
-
-[data-testid="stSidebar"]
-.st-key-yenos_theme
-[data-testid="stWidgetLabel"] {
-    display: none !important;
-}
-
-[data-testid="stSidebar"]
-.st-key-yenos_theme label {
-    padding: 4px 8px !important;
-    min-height: 30px !important;
-    border-radius: 999px !important;
-}
-
-[data-testid="stSidebar"]
-.st-key-yenos_theme label p {
-    font-size: 12px !important;
-    font-weight: 400 !important;
-}
-
-.yenos-mood {
-    font-size: 12px !important;
-    font-weight: 400 !important;
-    padding: 0 0 5px !important;
-    margin: 0 !important;
-}
-
-
-/* MAIN BANNER */
-
-.yenos-hero {
-    padding: 18px 14px !important;
-    margin-bottom: 4px !important;
-    border-radius: 16px !important;
-}
-
-.yenos-hero img {
-    width: 115px !important;
-    max-width: 115px !important;
-}
-
-.yenos-hero .yenos-logo {
-    font-size: 34px !important;
-    font-weight: 400 !important;
-    letter-spacing: 9px !important;
-    line-height: 1.3 !important;
-}
-
-.yenos-hero .yenos-tag {
-    font-size: 14px !important;
-    font-weight: 400 !important;
-}
-
-.yenos-kicker {
-    font-size: 10px !important;
-    letter-spacing: 2px !important;
-}
-
-
-/* ACADEMIC TYPOGRAPHY */
-
-h1 {
-    font-size: 36px !important;
-    font-weight: 500 !important;
-    line-height: 1.25 !important;
-}
-
-h2 {
-    font-size: 27px !important;
-    font-weight: 500 !important;
-}
-
-h3 {
-    font-size: 24px !important;
-    font-weight: 500 !important;
-}
-
-
-/* METRIC CARDS */
-
-[data-testid="stMetric"] {
-    padding: 14px 16px !important;
-    border-radius: 12px !important;
-}
-
-[data-testid="stMetricValue"] {
-    font-size: 28px !important;
-    font-weight: 500 !important;
-}
-
-[data-testid="stMetricLabel"] p {
-    font-size: 12px !important;
-}
-
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
-
-    h1 {
-        font-size: 28px !important;
-    }
-
-    .yenos-hero .yenos-logo {
-        font-size: 28px !important;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 24px !important;
-    }
-
-}
-
-</style>
-""")
-
-# Softer moonlight glow
-
-if st.session_state.get("yenos_theme") == "☾ Moonlight":
-    st.html("""
-    <style>
-
-    .yenos-logo {
-        animation: none !important;
-        text-shadow:
-            0 0 6px rgba(199,221,251,.4),
-            0 0 16px rgba(157,187,228,.18)
-            !important;
-    }
-
-    .yenos-brand img,
-    .yenos-hero img,
-    .yenos-footer img {
-        animation: none !important;
-        filter:
-            brightness(1.15)
-            drop-shadow(
-                0 0 6px rgba(213,231,255,.5)
-            ) !important;
-    }
-
-    </style>
-    """)
-
-# ==================================================
-# YENOS — COMPACT SIDEBAR ONLY
-# ==================================================
-
-st.html("""
-<style>
-
-/* Move sidebar content upward */
-
-[data-testid="stSidebarUserContent"] {
-    padding-top: 0 !important;
-    margin-top: -12px !important;
-}
-
-[data-testid="stSidebar"]
-[data-testid="stVerticalBlock"] {
-    gap: 0.5rem !important;
-}
-
-
-/* Smaller sidebar brand */
-
-[data-testid="stSidebar"] .yenos-brand {
-    padding: 0 4px 6px !important;
-    margin: 0 !important;
-}
-
-
-/* Smaller moon, stars and ribbon */
-
-[data-testid="stSidebar"] .yenos-brand img,
-[data-testid="stSidebar"] .yenos-brand svg {
-    width: 85px !important;
-    max-width: 85px !important;
-    height: auto !important;
-}
-
-
-/* Smaller YENOS wordmark */
-
-[data-testid="stSidebar"] .yenos-logo {
-    font-size: 30px !important;
-    letter-spacing: 7px !important;
-    font-weight: 400 !important;
-    line-height: 1.2 !important;
-    margin: 4px 0 !important;
-}
-
-
-/* Smaller slogan */
-
-[data-testid="stSidebar"] .yenos-tag {
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    line-height: 1.5 !important;
-    margin: 4px 0 !important;
-}
-
-
-/* Compact appearance switch */
-
-[data-testid="stSidebar"]
-.st-key-yenos_theme label {
-    padding: 4px 7px !important;
-    min-height: 28px !important;
-}
-
-[data-testid="stSidebar"]
-.st-key-yenos_theme label p {
-    font-size: 12px !important;
-}
-
-
-/* Daylight and Moonlight caption */
-
-[data-testid="stSidebar"] .yenos-mood {
-    font-size: 12px !important;
-    padding: 2px 0 !important;
-    margin: 0 !important;
-}
-
-
-/* Reduce divider spacing */
-
-[data-testid="stSidebar"] hr {
-    margin: 10px 0 !important;
-}
-
-
-/* Compact navigation */
-
-[data-testid="stSidebar"]
-[data-testid="stRadio"] label p {
-    font-size: 13px !important;
-}
-
-[data-testid="stSidebar"]
-[data-testid="stRadio"] label {
-    margin-top: 1px !important;
-    margin-bottom: 1px !important;
-}
-
-
-/* Sidebar captions */
-
-[data-testid="stSidebar"]
-[data-testid="stCaptionContainer"] p {
-    font-size: 12px !important;
-    line-height: 1.5 !important;
-}
-
-</style>
-""")
-
-# ==================================================
-# YENOS — ALERT COLOR FIX
-# ==================================================
-
-if st.session_state.get("yenos_theme") == "☾ Moonlight":
-    st.html("""
-    <style>
-
-    [data-testid="stAlert"],
-    [data-testid="stAlert"] [data-baseweb="notification"] {
-        background: #1B2B40 !important;
-        border: 1px solid #394D65 !important;
-        border-radius: 12px !important;
-        color: #D5E7FF !important;
-    }
-
-    [data-testid="stAlert"] p,
-    [data-testid="stAlert"] span,
-    [data-testid="stAlert"] div {
-        color: #D5E7FF !important;
-    }
-
-    </style>
-    """)
+        if col in features: input_data[col]=st.slider(label,lo,hi,int(input_data[col].iloc[0]),key=f'{scenario}_{col}')
+    with st.expander('View Complete Model Input'): show_table(input_data,True)
+    if st.button('Predict Final Grade',type='primary'):
+        try:
+            model=load_model(scenario)
+            prediction=model.predict(input_data)[0]; st.metric('Predicted Final Grade',f'{prediction:.2f} / 20')
+        except Exception as exc: st.error(f'Model unavailable: {exc}')
+    st.caption('Educational prototype only. Predictions may fall outside the grade scale.')
+    importance=result('feature_importance.csv'); importance=importance[importance.Scenario==scenario].nlargest(10,'Importance')
+    st.subheader('Permutation Feature Importance')
+    show_chart(alt.Chart(importance).mark_bar(color=P['blue']).encode(x='Importance:Q',y=alt.Y('Feature:N',sort='-x'),tooltip=['Feature','Importance','Importance SD']))
+    pred=result('prediction_results.csv'); pred=pred[pred.Scenario==scenario]
+    st.subheader('Actual vs Predicted')
+    show_chart(alt.Chart(pred).mark_circle(color=P['blue'],opacity=.65).encode(x='Actual:Q',y='Predicted:Q'))
+else:
+    st.title('Research Findings')
+    st.markdown('The four primary hypothesis tests did not reach significance after Holm adjustment. Ridge Regression was selected for early prediction and Lasso Regression for late prediction. The holdout RMSE decreased from 4.149 to 2.092 after adding G1 and G2.')
+    show_table(result('prediction_improvement_ci.csv').round(4),True)
+    st.subheader('Limitations'); st.markdown('Exploratory observational study; no causal inference or external validation. Predictor availability at the early prediction time is not fully verified. The holdout was drawn from previously explored data. Bootstrap intervals condition on fitted models. Not for high-stakes educational decisions.')
+    st.subheader('Data Dictionary'); show_table(result('data_dictionary.csv'),True)
+st.divider(); st.html(brand('footer','PROJECT 001 · STUDENT PERFORMANCE ANALYTICS'))
+st.caption('© 2026 YENELUNE · Developed by Yenii Tran')

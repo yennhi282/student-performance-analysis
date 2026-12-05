@@ -1,0 +1,5 @@
+Scenario,Number_of_Tests,Significant_Tests,Minimum_Adjusted_P,Sample_Size
+Full Sample,4,0,0.158308012123599,395
+Non-zero Grades,4,2,0.00019666152987384667,357
+Restricted Absences,4,0,0.1119662714106337,380
+Without Influential Observations,4,1,0.004035353636275809,365
