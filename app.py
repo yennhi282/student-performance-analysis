@@ -6,12 +6,38 @@ import numpy as np
 import joblib
 import altair as alt
 
-st.set_page_config(page_title='YENOS | Student Performance Analytics', page_icon='☾', layout='wide')
+st.set_page_config(page_title='YENELUNE | Student Performance Analytics', page_icon='☾', layout='wide')
 BASE = Path(__file__).resolve().parent
 if 'yenos_theme' not in st.session_state:
     st.session_state.yenos_theme = 'day'
 DARK = st.session_state.yenos_theme == 'night'
-P = dict(bg='#111C2C', side='#17263D', surface='#20344D', text='#E3EDFF', muted='#B5C6DB', border='#394D65', blue='#9DBBE4', sage='#91B7AB', active='#D5E7FF', hover='#293E56', hero='linear-gradient(120deg,#15243C,#101A2C 60%,#203C40)', cards=['#20344D','#233B38','#393044','#293448']) if DARK else dict(bg='#FCFAF6', side='#EAF1F7', surface='#EAF1F7', text='#344D66', muted='#526D85', border='#D6DCE5', blue='#91B5D2', sage='#A8BFA2', active='#FFFFFF', hover='#DCE8F2', hero='linear-gradient(120deg,#E3EDF7,#FCFAF6 60%,#E9EFE5)', cards=['#E7EFF7','#E9EFE5','#F5E9EF','#EEEFF5'])
+P = dict(
+    bg='#292B38',
+    side='#343644',
+    surface='#3D3E4D',
+    text='#F5F1F8',
+    muted='#DDD6E5',
+    border='#5C586C',
+    blue='#B9A8D0',
+    sage='#A9C4AF',
+    active='#D6C5E4',
+    hover='#484456',
+    hero='linear-gradient(120deg,#343644,#423A50,#35433E)',
+    cards=['#3C3547','#35433E','#453842','#343E4C']
+) if DARK else dict(
+    bg='#E9E6E3',
+    side='#F1EEEB',
+    surface='#E3DFE4',
+    text='#302A38',
+    muted='#49424F',
+    border='#BFB6C4',
+    blue='#A99ABC',
+    sage='#91AA98',
+    active='#FFFFFF',
+    hover='#DED5E5',
+    hero='linear-gradient(120deg,#E1D9E7,#F1EEEB,#DCE3DA)',
+    cards=['#E1D9E7','#DCE3DA','#E7DADD','#D8DFE5']
+)
 css = '''
 :root { --yb: BG; --ys: SURFACE; --yt: TEXT; --ym: MUTED; --yl: BORDER; --ya: BLUE; --yh: HOVER; }
 .stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"] {background:var(--yb)!important;color:var(--yt)!important;}
@@ -72,17 +98,173 @@ css = re.sub(r'\b(?:'+'|'.join(values)+r')\b',lambda m:values[m.group()],css)
 if DARK:
     css += '''.yenos-logo{text-shadow:0 0 9px #c7ddfb99,0 0 25px #9dbbe455;}.yenos-brand img,.yenos-hero img,.yenos-footer img{filter:brightness(1.3) drop-shadow(0 0 9px #d5e7ffbb);animation:lunar 6s ease-in-out infinite;}@keyframes lunar{50%{filter:brightness(1.45) drop-shadow(0 0 14px #d5e7ffdd);}}'''
 css += '@media(prefers-reduced-motion:reduce){.stApp *{animation:none!important;transition:none!important;}}'
+
+# CELESTIAL V1
+
+css += """
+.stApp {
+    isolation: isolate;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+.yenelune-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.yenelune-cloud {
+    position: absolute;
+    width: 55vw;
+    height: 18vh;
+    border-radius: 50%;
+    background: white;
+    filter: blur(45px);
+    opacity: .3;
+    animation: cloud-drift 25s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift {
+    from {transform: translateX(-8vw);}
+    to {transform: translateX(14vw);}
+}
+
+.yenelune-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #F5EAFB;
+    box-shadow: 0 0 5px #DECDED;
+    animation: star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from {opacity: .12;}
+    to {opacity: .65;}
+}
+
+.yenelune-meteor {
+    position: absolute;
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#F5EAFB);
+    opacity: 0;
+    animation: meteor-flight 16s linear infinite;
+}
+
+@keyframes meteor-flight {
+    0%,80% {
+        opacity: 0;
+        transform: translate(0,0) rotate(-35deg);
+    }
+    82% {opacity: .7;}
+    88%,100% {
+        opacity: 0;
+        transform: translate(220px,-154px) rotate(-35deg);
+    }
+}
+
+.yenos-hero {
+    box-shadow: 0 10px 35px #51415F12;
+}
+
+[data-testid="stMetric"] {
+    box-shadow: 0 6px 20px #51415F0D;
+}
+
+@media(max-width:768px) {
+    .yenelune-star:nth-child(n+45) {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .yenelune-sky * {
+        animation: none !important;
+    }
+    .yenelune-star {
+        opacity: .4;
+    }
+}
+"""
+
+sky_elements = []
+
+if DARK:
+    sky_background = (
+        "radial-gradient(ellipse at 25% 35%,"
+        "#68547765,transparent 55%),"
+        "radial-gradient(ellipse at 85% 75%,"
+        "#71688B40,transparent 45%),"
+        "linear-gradient(145deg,#252735,#343344,#292B38)"
+    )
+
+    for i in range(100):
+        x = (i * 73.71 + 13) % 100
+        y = (i * 43.29 + 7) % 100
+        size = 2.2 if i % 7 == 0 else 1.1
+
+        sky_elements.append(
+            f'<span class="yenelune-star" '
+            f'style="left:{x}%;top:{y}%;'
+            f'width:{size}px;height:{size}px;'
+            f'animation-delay:{-(i%12)*.37}s"></span>'
+        )
+
+    for i in range(2):
+        sky_elements.append(
+            f'<span class="yenelune-meteor" '
+            f'style="left:{25+i*35}%;'
+            f'top:{40+i*20}%;'
+            f'animation-delay:{-i*8}s"></span>'
+        )
+else:
+    sky_background = (
+        "radial-gradient(ellipse at 82% 12%,"
+        "#FFF5DFB0,transparent 38%),"
+        "radial-gradient(ellipse at 15% 60%,"
+        "#D6C8E480,transparent 50%),"
+        "linear-gradient(145deg,#E9E6E3,#E4DCE8,#E9E6E3)"
+    )
+
+    for i in range(4):
+        sky_elements.append(
+            f'<div class="yenelune-cloud" '
+            f'style="left:{i*25-15}%;'
+            f'top:{i*23+8}%;'
+            f'animation-delay:{-i*6}s"></div>'
+        )
+
+if not st.session_state.get("yenelune_motion", True):
+    css += """
+    .yenelune-sky * {
+        animation-play-state: paused !important;
+    }
+    .yenelune-meteor {
+        display: none;
+    }
+    """
+
+
 st.html('<style>'+css+'</style>')
-svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#91B5D2"/><g fill="#91B5D2"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#C6DCEC" stroke="#7899B7" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
+st.html('<div class="yenelune-sky" aria-hidden="true" style="background:'+sky_background+'">'+''.join(sky_elements)+'</div>')
+svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#A99ABC"/><g fill="#A99ABC"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#DED5E5" stroke="#756383" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
 ornament = '<img alt="Moon, ribbon and stars" src="data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()+'">'
 def brand(kind, subtitle=''):
-    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENOS</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
+    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENELUNE</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
 with st.sidebar:
     st.html(brand('brand'))
     st.radio('Appearance', ['day', 'night'],
              format_func=lambda value: '☀ Daylight' if value == 'day' else '☾ Moonlight',
              horizontal=True, key='yenos_theme', label_visibility='visible')
     st.html('<div class="yenos-mood">'+('Luminous by night.' if DARK else 'Elegant by day.')+'</div>')
+    st.toggle("Background effects", value=True, key="yenelune_motion")
     st.caption('Applied Statistics & Data Analytics')
     st.divider()
     page=st.radio('THE RESEARCH COLLECTION',['Overview','Exploratory Analysis','Statistical Analysis','Predictive Analytics','Research Findings'])
@@ -142,12 +324,12 @@ elif page=='Statistical Analysis':
     show_table(result('statistical_tests.csv'),True)
    
     is_moonlight = (
-        st.session_state.get("yenos_theme") == "☾ Moonlight"
+        DARK
     )
 
-    note_bg = "#1B2B40" if is_moonlight else "#EAF1F7"
-    note_text = "#D5E7FF" if is_moonlight else "#344D66"
-    note_border = "#394D65" if is_moonlight else "#D6DCE5"
+    note_bg = P["surface"]
+    note_text = P["text"]
+    note_border = P["border"]
 
     st.html(f"""
     <div style="
@@ -199,7 +381,7 @@ elif page=='Predictive Analytics':
         )
 
 # ==================================================
-# YENOS — QUIET LUXURY REFINEMENT
+# YENELUNE — QUIET LUXURY REFINEMENT
 # ==================================================
 
 st.html("""
@@ -215,7 +397,7 @@ st.html("""
 [data-testid="stSidebar"] .yenos-logo {
     font-size: 30px !important;
     font-weight: 400 !important;
-    letter-spacing: 7px !important;
+    letter-spacing: 3px !important;
     line-height: 1.3 !important;
 }
 
@@ -292,7 +474,7 @@ st.html("""
 .yenos-hero .yenos-logo {
     font-size: 34px !important;
     font-weight: 400 !important;
-    letter-spacing: 9px !important;
+    letter-spacing: 5px !important;
     line-height: 1.3 !important;
 }
 
@@ -366,7 +548,7 @@ h3 {
 
 # Softer moonlight glow
 
-if st.session_state.get("yenos_theme") == "☾ Moonlight":
+if DARK:
     st.html("""
     <style>
 
@@ -393,7 +575,7 @@ if st.session_state.get("yenos_theme") == "☾ Moonlight":
     """)
 
 # ==================================================
-# YENOS — COMPACT SIDEBAR ONLY
+# YENELUNE — COMPACT SIDEBAR ONLY
 # ==================================================
 
 st.html("""
@@ -430,11 +612,11 @@ st.html("""
 }
 
 
-/* Smaller YENOS wordmark */
+/* Smaller YENELUNE wordmark */
 
 [data-testid="stSidebar"] .yenos-logo {
     font-size: 30px !important;
-    letter-spacing: 7px !important;
+    letter-spacing: 3px !important;
     font-weight: 400 !important;
     line-height: 1.2 !important;
     margin: 4px 0 !important;
@@ -507,25 +689,25 @@ st.html("""
 """)
 
 # ==================================================
-# YENOS — ALERT COLOR FIX
+# YENELUNE — ALERT COLOR FIX
 # ==================================================
 
-if st.session_state.get("yenos_theme") == "☾ Moonlight":
+if DARK:
     st.html("""
     <style>
 
     [data-testid="stAlert"],
     [data-testid="stAlert"] [data-baseweb="notification"] {
-        background: #1B2B40 !important;
-        border: 1px solid #394D65 !important;
+        background: #3D3E4D !important;
+        border: 1px solid #5C586C !important;
         border-radius: 12px !important;
-        color: #D5E7FF !important;
+        color: #DECDED !important;
     }
 
     [data-testid="stAlert"] p,
     [data-testid="stAlert"] span,
     [data-testid="stAlert"] div {
-        color: #D5E7FF !important;
+        color: #DECDED !important;
     }
 
     </style>
