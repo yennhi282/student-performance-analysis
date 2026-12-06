@@ -11,33 +11,7 @@ BASE = Path(__file__).resolve().parent
 if 'yenos_theme' not in st.session_state:
     st.session_state.yenos_theme = 'day'
 DARK = st.session_state.yenos_theme == 'night'
-P = dict(
-    bg='#292B38',
-    side='#343644',
-    surface='#3D3E4D',
-    text='#F5F1F8',
-    muted='#DDD6E5',
-    border='#5C586C',
-    blue='#B9A8D0',
-    sage='#A9C4AF',
-    active='#D6C5E4',
-    hover='#484456',
-    hero='linear-gradient(120deg,#343644,#423A50,#35433E)',
-    cards=['#3C3547','#35433E','#453842','#343E4C']
-) if DARK else dict(
-    bg='#E9E6E3',
-    side='#F1EEEB',
-    surface='#E3DFE4',
-    text='#302A38',
-    muted='#49424F',
-    border='#BFB6C4',
-    blue='#A99ABC',
-    sage='#91AA98',
-    active='#FFFFFF',
-    hover='#DED5E5',
-    hero='linear-gradient(120deg,#E1D9E7,#F1EEEB,#DCE3DA)',
-    cards=['#E1D9E7','#DCE3DA','#E7DADD','#D8DFE5']
-)
+P = dict(bg='#152840', side='#192E46', surface='#233B53', text='#F8F5EF', muted='#D8CBB9', border='#526579', blue='#F0D5AF', sage='#A5C5C1', active='#F0D5AF', hover='#304B63', hero='linear-gradient(120deg,#192E46,#28445D,#152840)', cards=['#233B53','#25444D','#344153','#20354B']) if DARK else dict(bg='#F8F5EF', side='#F4EFE5', surface='#FFFDF5', text='#152840', muted='#705638', border='#CDBDA5', blue='#344D66', sage='#967447', active='#E8D9C3', hover='#EEE5D8', hero='linear-gradient(120deg,#E8D9C3,#FFFDF5,#EEE5D8)', cards=['#EEE5D8','#F8F5EF','#E8D9C3','#F1E8D9'])
 css = '''
 :root { --yb: BG; --ys: SURFACE; --yt: TEXT; --ym: MUTED; --yl: BORDER; --ya: BLUE; --yh: HOVER; }
 .stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"] {background:var(--yb)!important;color:var(--yt)!important;}
@@ -95,8 +69,6 @@ import re
 values = {k.upper():v for k,v in P.items() if isinstance(v,str)}
 values.update({f'CARD{i+1}':v for i,v in enumerate(P['cards'])})
 css = re.sub(r'\b(?:'+'|'.join(values)+r')\b',lambda m:values[m.group()],css)
-if DARK:
-    css += '''.yenos-logo{text-shadow:0 0 9px #c7ddfb99,0 0 25px #9dbbe455;}.yenos-brand img,.yenos-hero img,.yenos-footer img{filter:brightness(1.3) drop-shadow(0 0 9px #d5e7ffbb);animation:lunar 6s ease-in-out infinite;}@keyframes lunar{50%{filter:brightness(1.45) drop-shadow(0 0 14px #d5e7ffdd);}}'''
 css += '@media(prefers-reduced-motion:reduce){.stApp *{animation:none!important;transition:none!important;}}'
 
 # CELESTIAL V1
@@ -139,8 +111,8 @@ css += """
 .yenelune-star {
     position: absolute;
     border-radius: 50%;
-    background: #F5EAFB;
-    box-shadow: 0 0 5px #DECDED;
+    background: #F0D5AF;
+    box-shadow: 0 0 5px #F0D5AF;
     animation: star-twinkle 5s ease-in-out infinite alternate;
 }
 
@@ -153,7 +125,7 @@ css += """
     position: absolute;
     width: 90px;
     height: 1px;
-    background: linear-gradient(90deg,transparent,#F5EAFB);
+    background: linear-gradient(90deg,transparent,#F0D5AF);
     opacity: 0;
     animation: meteor-flight 16s linear infinite;
 }
@@ -171,11 +143,11 @@ css += """
 }
 
 .yenos-hero {
-    box-shadow: 0 10px 35px #51415F12;
+    box-shadow: 0 10px 35px #15284012;
 }
 
 [data-testid="stMetric"] {
-    box-shadow: 0 6px 20px #51415F0D;
+    box-shadow: 0 6px 20px #1528400D;
 }
 
 @media(max-width:768px) {
@@ -199,10 +171,10 @@ sky_elements = []
 if DARK:
     sky_background = (
         "radial-gradient(ellipse at 25% 35%,"
-        "#68547765,transparent 55%),"
+        "#35536B85,transparent 55%),"
         "radial-gradient(ellipse at 85% 75%,"
-        "#71688B40,transparent 45%),"
-        "linear-gradient(145deg,#252735,#343344,#292B38)"
+        "#46617B40,transparent 45%),"
+        "linear-gradient(145deg,#102237,#28445D,#152840)"
     )
 
     for i in range(100):
@@ -229,8 +201,8 @@ else:
         "radial-gradient(ellipse at 82% 12%,"
         "#FFF5DFB0,transparent 38%),"
         "radial-gradient(ellipse at 15% 60%,"
-        "#D6C8E480,transparent 50%),"
-        "linear-gradient(145deg,#E9E6E3,#E4DCE8,#E9E6E3)"
+        "#D6B98C80,transparent 50%),"
+        "linear-gradient(145deg,#FFFDF5,#EEE5D8,#E8D9C3)"
     )
 
     for i in range(4):
@@ -252,12 +224,13 @@ if not st.session_state.get("yenelune_motion", True):
     """
 
 
+css += '.stApp {background:'+sky_background+' !important;} .yenos-brand img {width:150px;} .yenos-hero img {width:290px;} .yenos-footer img {width:130px;}'
 st.html('<style>'+css+'</style>')
 st.html('<div class="yenelune-sky" aria-hidden="true" style="background:'+sky_background+'">'+''.join(sky_elements)+'</div>')
-svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><path d="M116 6 A25 25 0 1 0 135 44 A23 23 0 0 1 116 6Z" fill="#A99ABC"/><g fill="#A99ABC"><path d="M65 12 Q65 23 76 23 Q65 23 65 34 Q65 23 54 23 Q65 23 65 12Z"/><path d="M157 5 Q157 13 165 13 Q157 13 157 21 Q157 13 149 13 Q157 13 157 5Z"/><path d="M174 34 Q174 42 182 42 Q174 42 174 50 Q174 42 166 42 Q174 42 174 34Z"/><circle cx="48" cy="43" r="2"/><circle cx="150" cy="45" r="2"/></g><g fill="#DED5E5" stroke="#756383" stroke-width="1.2"><path d="M110 65 C73 39 70 79 110 65 C147 39 150 79 110 65Z"/><path d="M106 66 Q89 78 90 90 L98 85 L102 90 Q100 77 114 66Z"/><path d="M114 66 Q131 78 130 90 L122 85 L118 90 Q120 77 106 66Z"/><ellipse cx="110" cy="65" rx="5" ry="6"/></g></svg>'''
-ornament = '<img alt="Moon, ribbon and stars" src="data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()+'">'
+logo_path = BASE / 'assets' / ('yenelune-lockup-gold.png' if DARK else 'yenelune-lockup-navy.png')
+ornament = '<img alt="YENELUNE" src="data:image/png;base64,'+base64.b64encode(logo_path.read_bytes()).decode()+'">'
 def brand(kind, subtitle=''):
-    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-logo">YENELUNE</div><div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
+    return f'<div class="yenos-{kind}">{ornament}<div class="yenos-kicker">{subtitle}</div><div class="yenos-tag">Small beginnings. Lasting value.</div></div>'
 with st.sidebar:
     st.html(brand('brand'))
     st.radio('Appearance', ['day', 'night'],
